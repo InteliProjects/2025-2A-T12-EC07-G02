@@ -1,0 +1,110 @@
+services:
+  backend:
+    build: ./backend
+    container_name: backend_app
+    ports:
+      - "8000:8000"
+    depends_on:
+      - db
+      - api-modelo
+    env_file:
+      - .env
+    volumes:
+      - ./backend:/app
+
+  frontend:
+    build: ./frontend
+    container_name: frontend_app
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    command: npm run dev
+    
+  db:
+    image: postgres:15
+    container_name: db_datapumps
+    environment:
+      POSTGRES_USER: user
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: db_datapumps
+    volumes:
+      - db_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U user"]
+      interval: 5s
+      retries: 5
+  mongodb:
+    image: mongo
+    container_name: mongodb
+    restart: always
+    ports:
+      - "27017:27017"
+    networks:
+      default:
+        aliases:
+          - mongodb
+    volumes:
+      - mongo_data:/data/db
+    healthcheck:
+      test: ["CMD-SHELL", "pgrep mongod > /dev/null || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # consumer:
+  #   build: ./datalake/consumer
+  #   container_name: consumer
+  #   restart: always
+  #   depends_on:
+  #     mongodb:
+  #       condition: service_healthy
+  #   environment:
+  #     - MONGO_URI=mongodb://mongodb:27017/
+  #   env_file:
+  #     - .env
+
+  timescaledb:
+    image: timescale/timescaledb-ha:pg16
+    container_name: timescaledb_dw
+    restart: unless-stopped
+    ports:
+      - "1337:5432"
+    volumes:
+      - dw_data:/var/lib/postgresql/data
+    environment:
+      - POSTGRES_USER=${DB_USER_DW}
+      - POSTGRES_PASSWORD=${DB_PASS_DW}
+      - POSTGRES_DB=${DB_NAME_DW}
+
+
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER_DW} -d ${DB_NAME_DW}"]
+      interval: 5s
+      retries: 5
+
+  api-modelo:
+    build: ./api-modelo
+    container_name: api-modelo
+    env_file:
+      - .env
+    ports:
+      - "8005:8005"
+    restart: unless-stopped
+    
+  init_dw:
+    build: ./datawarehouse
+    container_name: init_dw
+    depends_on:
+      timescaledb:
+        condition: service_healthy
+    env_file:
+      - .env
+
+volumes:
+  db_data:
+  mongo_data:
+  dw_data:

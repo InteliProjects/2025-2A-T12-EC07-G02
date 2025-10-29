@@ -1,0 +1,200 @@
+---
+title: Economia Circular
+sidebar_position: 1
+---
+
+import React, { useState } from 'react';
+
+# Introdução
+
+&emsp;  Esta documentação apresentará o mapeamento de matérias-primas, recursos, processos e impactos (sociais e ambientais) associados ao ciclo de vida do projeto, incluindo fabricação, logística, utilização, manutenção, reutilização/realocação, reciclagem e descarte.
+
+
+&emsp; A Economia Circular não é apenas uma tendência, é uma quebra da maneira linear como a sociedade moderna opera. O modelo tradicional (extrair, produzir, usar e descartar) é insustentável a longo prazo.
+
+&emsp; Em contrapartida, a Economia Circular propõe um sistema regenerativo onde o objetivo é manter materiais, energia e produtos em uso pelo máximo de tempo possível, preservando o seu mais alto valor.
+
+## Os Três Pilares da Circularidade
+
+&emsp; Esse novo paradigma é regido por três princípios interligados, essenciais para a sua implementação:
+
+1.  **Eliminar Resíduos e Poluição, por Design:** O foco é evitar que o resíduo sequer seja gerado. Desde a fase de concepção de um produto ou processo, a meta é desenhar para que os subprodutos e materiais sejam seguros e não sejam descartados.
+
+2.  **Circular Produtos e Materiais:** Mantenha os recursos em uso. Isso é feito através de estratégias como reparo, reutilização, remanufatura e reciclagem, garantindo que os materiais permaneçam na economia em vez de serem jogados fora.
+
+3.  **Regenerar Sistemas Naturais:** Promova ativamente a saúde dos ecossistemas. Isso envolve devolver ao meio ambiente elementos benéficos e zelar pela biodiversidade.
+
+
+&emsp; Nesse novo contexto, o conceito de "resíduo" simplesmente desaparece deixa de ser um fim de linha e é promovido a insumo para novos ciclos.
+
+&emsp; A ONU estima que cerca de 62% das emissões de gases de efeito estufa** (excluindo o uso da terra) estão diretamente ligadas à forma como extraímos, processamos e fabricamos bens. Ao implementar a circularidade, temos um potencial de reduzir essas emissões.
+
+&emsp; No setor industrial e de manutenção de equipamentos, aplicar a Economia Circular significa mudar a mentalidade do ciclo de vida dos ativos. Isso se traduz em práticas como:
+
+* Usar materiais com alta composição de reciclados.
+* Adotar o **reparo** como a prática padrão, não a exceção.
+* Implementar **logística reversa eficiente**.
+* Utilizar o **monitoramento preditivo** para estender a vida útil dos equipamentos ao máximo.
+
+
+## 1.Ciclo produtivo
+
+
+<details>
+<summary><strong>1. Fabricação e Montagem</strong></summary>
+
+**Descrição:** Produção de bombas, sensores e eletrônica; montagem de componentes mecânicos e eletrônicos.  
+
+**Fragilidade/Risco:** Alto consumo energético, dependência de fornecedores e risco de falhas de qualidade.  
+
+**Impacto Ambiental/Social:** Emissões de CO₂, resíduos metálicos e exposição ocupacional.  
+
+**Mitigação:** Uso de fornecedores certificados, aumento de conteúdo reciclado, controle de efluentes e resíduos.  
+
+**Indicadores:** % material reciclado, kWh/unidade, kg de resíduos/peça. 
+
+**Usuários com Acesso:** Coordenadora de BI, Gestores de Operações.
+</details>
+
+<details>
+<summary><strong>2. Logística e Instalação</strong></summary>
+
+**Descrição:** Transporte rodoviário, armazenamento e montagem inicial no cliente.  
+
+**Fragilidade/Risco:** Danos durante transporte, vazamentos, falhas de start-up.  
+
+**Impacto Ambiental/Social:** Emissões de CO₂, resíduos de embalagens, ruído.  
+
+**Mitigação:** Roteirização eficiente, inspeções, reuso de embalagens.  
+
+**Indicadores:** gCO2e/km, taxa de avarias, % embalagens retornáveis.  
+
+**Usuários com Acesso:** Coordenadora de BI, Técnico de Campo.
+</details>
+
+<details>
+<summary><strong>3. Operação</strong></summary>
+
+**Descrição:** Uso contínuo com monitoramento de horímetro, pressão e nível de óleo, temperatura, RPM, pressão de descarga, tensão de bateria.  
+
+**Fragilidade/Risco:** Operação fora da curva, falhas de sensores.  
+
+**Impacto Ambiental/Social:** Desgaste acelerado, consumo de combustível/energia elevado, falhas não previstas.  
+
+**Mitigação:** Alertas em tempo real, manutenção preditiva baseada em RUL.  
+
+**Indicadores:** Alertas/hora, horas fora da curva, eficiência energética.  
+
+**Usuários com Acesso:** Técnico de Campo (alertas), Coordenadora de BI (dashboards históricos).
+</details>
+
+<details>
+<summary><strong>4. Manutenção</strong></summary>
+
+**Descrição:** Manutenção preventiva e corretiva, reposição de peças, limpeza, inspeção e testes.  
+
+**Fragilidade/Risco:** Substituição excessiva de peças, descarte inadequado de óleos e resíduos.  
+
+**Impacto Ambiental/Social:** Geração de resíduos tóxicos, aumento do custo operacional.  
+
+**Mitigação:** Planejamento via RUL, triagem de peças reutilizáveis, coleta e destinação adequada.  
+
+**Indicadores:** % peças reaproveitadas, kg de resíduos por serviço, tempo médio de reparo.  
+
+**Usuários com Acesso:** Técnico de Campo, Gestores de Operações.
+</details>
+
+<details>
+<summary><strong>5. Reutilização e Reciclagem</strong></summary>
+
+**Descrição:** Realocação de equipamentos, reaproveitamento de peças, reciclagem e descarte responsável.  
+
+**Fragilidade/Risco:** Falta de rastreabilidade, controle de qualidade do reuso.  
+
+**Impacto Ambiental/Social:** Perda de eficiência, descarte desnecessário de componentes, passivos ambientais.  
+
+**Mitigação:** Rastreamento via QR Code, certificação de peças reutilizáveis, parcerias com recicladores licenciados.  
+
+**Indicadores:** % peças reutilizadas, rastreabilidade do ciclo, redução de descarte.  
+
+**Usuários com Acesso:** Equipe de Sustentabilidade, Gestores de Operações.
+</details>
+
+---
+
+### Pontos de Fragilidade e Justificativa
+
+| Etapa | Fragilidade | Justificativa | Mitigação |
+|-------|------------|---------------|-----------|
+| Fabricação | Dependência de fornecedores e energia | Consumo elevado, falhas de qualidade | Fornecedores certificados, conteúdo reciclado, controle de resíduos |
+| Logística | Transporte e armazenamento | Danos, vazamentos e emissões | Roteirização, inspeção e reuso de embalagens |
+| Operação | Operação fora da curva | Desgaste acelerado, falhas não previstas | Alertas em tempo real, manutenção preditiva |
+| Manutenção | Substituição excessiva e descarte | Resíduos tóxicos e custo elevado | Planejamento via RUL, triagem e coleta adequada |
+| Reutilização | Falta de rastreabilidade | Desperdício de peças e passivos ambientais | QR Code, certificação e logística reversa |
+
+---
+
+### Impactos Sociais e Ambientais
+
+| Dimensão | Impacto | Mitigação |
+|-----------|---------|-----------|
+| Social | Redução de falhas e retrabalho | Capacitação de operadores e técnicos |
+| Ambiental | Menor descarte de peças e resíduos | Reciclagem, reuso e logística reversa |
+| Econômica | Menor custo e maior vida útil | Planejamento preditivo e KPIs de monitoramento |
+
+---
+
+### Tipos de Usuários e Permissões
+
+| Usuário | Acesso | Contexto |
+|----------|--------|----------|
+| Coordenadora de BI | Dashboards, relatórios históricos, KPIs ESG | Planejamento estratégico e análise histórica |
+| Gestor de Operações | KPIs de manutenção e eficiência | Planejamento de frota e intervenções |
+| Técnico de Campo | Alertas, checklists e recomendações | Execução de manutenção preventiva/corretiva |
+| Equipe de Sustentabilidade | Indicadores ambientais e relatórios | Logística reversa, conformidade e auditoria ambiental |
+
+---
+
+## 2. Requisitos de visualização
+
+**Perfis de usuário e cenários**
+- Coordenadora de BI (escritório): acompanha indicadores agregados, tendências, taxa de falhas, RUL (Remaining Useful Life) estimado, disponibilidade de frota e KPIs ESG (ex.: resíduos evitados, extensão de vida útil, intervenções preventivas). Acesso via dashboard web desktop, com histórico e filtros por cliente, modelo e período.
+- Técnico de Campo: acompanha status em tempo real, alertas de operação fora de curva, recomendações de inspeção/ajuste e checklists rápidos. Acesso móvel (responsivo), com foco em clareza, priorização por criticidade e instruções objetivas.
+
+
+**Requisitos funcionais e de usabilidade**
+- Interatividade: filtros por máquina/cliente, destaques visuais de risco, textos explicativos.
+- Responsividade: dashboards, painéis simplificados e atualizados
+- Atualização: próxima do tempo real para alertas, análises históricas.
+- Acessibilidade: contraste adequado, ícones com texto alternativo
+
+## 3. Inventário de matérias-primas, recursos, processos e impactos
+
+| Etapa | Elementos (matérias-primas/recursos/processos) | Impactos potenciais (sociais/ambientais) | Indicadores/medidas | Ações mitigadoras | Fontes |
+|---|---|---|---|---|---|
+| Fabricação de componentes e montagem | Metais (ferro fundido, aço, cobre), selos mecânicos, eletrônica/sensores, baterias, energia elétrica, processos de fundição/usinagem | Emissões de GEE, resíduos metálicos, efluentes, exposição ocupacional | % material reciclado, kg resíduos/peça, kWh/unidade | Fornecedores com certificações, aumento de conteúdo reciclado, controle de efluentes | Documentação interna, literatura setorial |
+| Logística e armazenagem | Transporte (rodoviário), embalagens/reuso, manuseio | Emissões (escopo 3), risco de danos e vazamentos, ruído | gCO2e/km, taxa de avarias | Roteirização eficiente, reuso de embalagens; inspeções | Registros operacionais, guias de logística verde |
+| Instalação e start-up | Mangueiras, conexões, lubrificantes, EPI | Risco de acidentes, vazamentos, resíduos de embalagem | incidentes/1000h, checklists conformes | Treinamento, checklists, contenção e recolhimento de resíduos | Normas de segurança, POPs internos |
+| Operação | Combustível/energia, água de processo, desgaste de peças | Emissões, ruído, vazamentos, consumo de recursos | consumo/h, nível de ruído, ocorrências de fora de curva | Monitoramento contínuo, operação dentro da curva, contenção | Telemetria, curva de performance |
+| Manutenção preventiva/corretiva | Peças de reposição, óleos, filtros, deslocamento | Resíduos (peças/óleos), emissões de deslocamento, segurança do trabalho | taxa de preventivas vs corretivas, kg resíduos/serviço | Preditivo (RUL), coleta e destinação adequada, recondicionamento | Histórico de manutenção, legislação ambiental |
+| Realocação/reutilização | Testes, limpeza, inspeção | Emissões de transporte, consumo de água/insumos | tempo de ciclo, emissões por relocação | Planejamento de frota, rotas otimizadas | Registros de frota, literatura |
+| Reciclagem | Metais, baterias, eletrônicos | Benefício: recuperação de materiais, Riscos: manejo inadequado | % massa recuperada, rastreio de destino | Parcerias com recicladores licenciados, logística reversa | Política de logística reversa, normas |
+| Descarte | Aterro/aterros industriais (somente quando não reciclável) | Impactos de longo prazo, contaminação | % descartado vs reciclado | Maximizar reuso/reciclagem, auditoria de destino | Relatórios ambientais |
+
+'
+
+## 4. Alinhamento com ODS
+- ODS 9.4: modernização e eficiência via monitoramento e modelos preditivos, reduzindo consumo e falhas.
+- ODS 12.5: redução de resíduos ao estender vida útil, aumentar reuso e reciclagem.
+- ODS 12.a: fortalecimento de capacidades tecnológicas para padrões sustentáveis de produção e consumo.
+
+## Conclusão
+
+&emsp; O mapeamento do ciclo de economia circular para o serviço de locação de motobombas evidencia como o monitoramento operacional e os modelos preditivos possibilitam reduzir falhas, otimizar manutenção e estender a vida útil dos equipamentos, com impactos positivos em emissões e geração de resíduos. A visualização proposta viabiliza a tomada de decisão por diferentes perfis de usuário, enquanto o infográfico sistematiza etapas, riscos e oportunidades de circularidade (reuso e reciclagem). O alinhamento com as ODS reforça a contribuição do DataPumps para uma operação mais eficiente e sustentável.
+
+### Referências
+
+1. Ellen MacArthur Foundation, *Circular Economy System Diagram*, 2019.  
+2. United Nations Environment Programme (UNEP), *Circularity Gap Report*, 2021.  
+3. Literature setorial sobre manutenção preditiva, logística reversa e motobombas industriais.
+4. ODS – Nações Unidas no Brasil. Disponível em: https://brasil.un.org/pt-br/sdgs

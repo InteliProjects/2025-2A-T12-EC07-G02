@@ -1,0 +1,1 @@
+Neste diretório devem ficar os códigos para expor modelo (ex.: FastAPI, Flask, MLflow)

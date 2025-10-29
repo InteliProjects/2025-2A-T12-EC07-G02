@@ -1,0 +1,7 @@
+**/node_modules/
+*.xlsx
+*.csv
+*.env
+*.venv
+*venv
+*__pycache__
